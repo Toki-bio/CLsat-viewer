@@ -6,11 +6,11 @@ AAGCTTGTTCGTCTGTTT--------TCCATGCATTTCGACCCCAAAGAAGCTCGTTCGGATGTATTTGTGTTTTCTAAC
 aatgaaacatgtgttatg--------ttttcacataacaagattatacctacttgcattgatatcacccgaacccgaaccccaaaccccaaaccccaaaccccaaaccccaaacccctaacccctaacccctaacccctaacccctaaccccta
 >left_flank_0|val
 acccctaaccctatgtta--------tccatgcatttcaagcct--------------------------------------------------------------------------------------------------------------
->m01|val
+>m01_110of146_93pct|val
 --------------------------------------------AAAGAAGCTCGTTCGGATGTCTGTGTGTTTTCTAACCTTCATTTTTACTTATTTGCGTTACTTTGCATTCACAACTGAAATACACCTATCTTTTGAAAGAAACATGATCG
->m02|val
+>m02_138of146_67pct|val
 AAGCTTGTTCGTCTGTTT--------TCCATGCATTTCAAGCCTAAAGAAGCTCGTTCGGATGTCTGTGTGTTTATGGAAGACAATCTT-ACTCAGCTACGAGTGATCGC-------CAAAGAAGACGACTTCCAAATACTGTAGATATGCTTT
->m03|val
+>m03_38of146_47pct|val
 TGACTGGGGCAACAGCTTCAAAATACTCAGCACTTTTCATCCTCT-------------------------------------------------------------------------T-----------------------------------
 >right_flank_1|val
 -----------------------------------------------------------------------------------------------------------------------ttctctgccccatgcaggtctggtggacttcagga

@@ -6,9 +6,9 @@ AAGCTTGTTCGTCTGTTTTCCATGCATTTCGACCCCAAAGAAGCTCGTTCGGATGTATTTGTGTTTTCTAACCTTCATTT
 agggaagttcagccacaatagcttaccattcctagatgtggagatcttcattgaagaacatagaattaaagtacgaccctttaagaaaatcatagataaaaactcattactacattacagttctaaccacccaaaacatttaagaa
 >left_flank_0|val
 ataactaaccggtagaacaattcctaagactgaaacggaattcctctaagccgca-------------------------------------------------------------------------------------------
->m01|val
+>m01_91of146_86pct|val
 -------------------------------------------------------GGATTTTATTTGCATGACTTCATTTAAACTTATTTGCGTGACTTTGCATTCACACATCAAAAACACCTATCTTTTGAAATAAACATGATAG
->m02|val
+>m02_20of146_90pct|val
 AAGCTTGTTCATCTGTTCTC------------------------------------------------------------------------------------------------------------------------------
 >right_flank_1|val
 --------------------ggcgtcaaggaaaataaaagccgctttcttacttggtttccagtccaagtattctattaggtttatcagtatcctcatattatatgttattttcctttttgggagaaatccctgttggttctgccc

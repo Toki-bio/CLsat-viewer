@@ -22,24 +22,24 @@ def monomers(fn):
     for k, y in enumerate(b):
         if y != '-': res_of_col[k] = r; r += 1
     N = r
-    tiles = []; j = 0; cur = None; p = None; seen = []; lead = []
+    tiles = []; j = 0; cur = None; p = None; seen = []; lead = []; same = []; comp = []
     for k, (x, y) in enumerate(zip(a, b)):
         if x == '-' and y.isupper() and cur is None: lead.append(res_of_col[k]); continue   # copy bases before the first consensus base
         if x != '-':
             p = (off + j) % L; j += 1
-            if cur is None or p == 0: cur = []; tiles.append(cur); seen.append(set())
-            if y.isupper(): cur.append(res_of_col[k]); seen[-1].add(p)
+            if cur is None or p == 0: cur = []; tiles.append(cur); seen.append(set()); same.append(0); comp.append(0)
+            if y.isupper(): cur.append(res_of_col[k]); seen[-1].add(p); comp[-1] += 1; same[-1] += (x.upper() == y)
         elif y.isupper() and cur is not None: cur.append(res_of_col[k])
     core = [res_of_col[k] for k, y in enumerate(b) if y.isupper()]
-    mons = [(min(t), max(t), len(s) / L) for t, s in zip(tiles, seen) if t]
+    mons = [(min(t), max(t), len(s) / L, (100.0 * m / n) if n else 0) for t, s, m, n in zip(tiles, seen, same, comp) if t]   # identity = matching / compared positions
     return name, L, N, core[0], core[-1], mons, lead
 def feats(i, fn, strand_rc):
     name, L, N, c0, c1, mons, lead = monomers(fn)
     F = [('left flank', 0, c0 - 1, COL['flank']), ('right flank', c1 + 1, N - 1, COL['flank'])]
     if lead: F.append((f'start not aligned to {name} ({len(lead)} bp)', min(lead), max(lead), COL['part']))
-    for k, (s, e, cov) in enumerate(mons):
+    for k, (s, e, cov, ident) in enumerate(mons):
         col = COL['part'] if cov < 0.9 else (COL['m1'] if k % 2 == 0 else COL['m2'])
-        F.append((f'm{k + 1:02d} {name} {round(cov * L)}/{L}', s, e, col))
+        F.append((f'm{k + 1:02d} {name} {round(cov * L)}/{L} {ident:.0f}%', s, e, col))
     if i in INS:
         s, e = INS[i]                                    # genomic-orientation region coordinates
         if strand_rc: s, e = N - 1 - e, N - 1 - s       # to the copy-vs-consensus orientation

@@ -43,12 +43,16 @@ def stack(fn):
         right.setdefault(q_abs // L, {})[q_abs % L] = fR[j]; j += 1
     lrows = [(f'left_flank_{-k}', frow(left[k])) for k in sorted(left)]
     rrows = [(f'right_flank_{k + 1}', frow(right[k])) for k in sorted(right)]
+    def tag(tl):   # consensus positions covered / L and identity over them, e.g. 146of146_97pct
+        cov = [q for q, x in tl['pos'].items() if x != '-']
+        same = sum(1 for q in cov if tl['pos'][q] == c[q])
+        return f"{len(cov)}of{L}_{(100 * same / len(cov)) if cov else 0:.0f}pct"
     lead_rows = []
     if lead:   # not aligned: placed like the flanks, its last base in the column before the copy's first aligned base
         d = {}
         for j2, ch in enumerate(reversed(lead)): d[(p0 - 1 - j2) % L] = ch
         lead_rows = [(f'm00_start_not_aligned_{len(lead)}bp', frow(d))]
-    rows = [(f'{name}_consensus', cons)] + lrows + lead_rows + [(f'm{k + 1:02d}', row(tl)) for k, tl in enumerate(tiles)] + rrows
+    rows = [(f'{name}_consensus', cons)] + lrows + lead_rows + [(f'm{k + 1:02d}_' + tag(tl), row(tl)) for k, tl in enumerate(tiles)] + rrows
     rows = [(n, s) for n, s in rows if n.endswith('consensus') or s.strip('-')]
     return name, rows, recs[1].id
 if __name__ == '__main__':
