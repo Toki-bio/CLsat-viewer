@@ -13,6 +13,8 @@ done = skipped = 0
 for fn in sorted(glob.glob('traced/*.aln.fa')):
     i = os.path.basename(fn).split('.')[0]
     recs = [r for r in SeqIO.parse(fn, 'fasta') if not r.id.endswith('_consensus_tiled')]   # rerunnable
+    keep = [c for c in range(len(recs[0].seq)) if any(str(r.seq)[c] != '-' for r in recs)]   # drop columns empty in all genome rows (rerun)
+    for r in recs: r.seq = Seq(''.join(str(r.seq)[c] for c in keep))
     src = str(recs[0].seq)
     pw = list(SeqIO.parse(f'aln/{i}.fa', 'fasta')); a, b = str(pw[0].seq), str(pw[1].seq)
     if b.replace('-', '').upper() != src.replace('-', '').upper():          # copy-vs-consensus is in consensus orientation
