@@ -1,6 +1,6 @@
 track name="Sunv00151 monomers"
-alignment	9	410	left flank	0	.	9	410	160,160,160
-alignment	410	541	m02 CLsat3.2 136/146 74%	0	.	410	541	0,150,136
-alignment	410	682	insertion (empty sites)	0	.	410	682	211,47,47
-alignment	541	657	m01 CLsat3.2 109/146 85%	0	.	541	657	255,179,0
-alignment	682	962	right flank	0	.	682	962	160,160,160
+alignment	7	287	left flank	0	.	7	287	160,160,160
+alignment	287	559	insertion (empty sites)	0	.	287	559	211,47,47
+alignment	312	466	m01 CLsat3.2 145/146 82%	0	.	312	466	30,136,229
+alignment	466	559	m02 CLsat3.2 100/146 75%	0	.	466	559	255,179,0
+alignment	559	960	right flank	0	.	559	960	160,160,160

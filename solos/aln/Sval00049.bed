@@ -1,7 +1,8 @@
 track name="Sval00049 monomers"
 alignment	0	300	left flank	0	.	0	300	160,160,160
-alignment	300	443	m01 CLsat3.2 136/146 84%	0	.	300	443	30,136,229
+alignment	300	326	m01 CLsat3.2 26/146 85%	0	.	300	326	255,179,0
 alignment	301	571	insertion (empty sites)	0	.	301	571	211,47,47
-alignment	443	580	m02 CLsat3.2 136/146 75%	0	.	443	580	0,150,136
-alignment	661	662	m03 CLsat3.2 1/146 100%	0	.	661	662	255,179,0
+alignment	326	480	m02 CLsat3.2 146/146 82%	0	.	326	480	0,150,136
+alignment	480	580	m03 CLsat3.2 100/146 75%	0	.	480	580	255,179,0
+alignment	661	662	m04 CLsat3.2 1/146 100%	0	.	661	662	255,179,0
 alignment	662	962	right flank	0	.	662	962	160,160,160

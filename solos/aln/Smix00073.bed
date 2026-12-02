@@ -1,6 +1,5 @@
 track name="Smix00073 monomers"
 alignment	0	300	left flank	0	.	0	300	160,160,160
-alignment	300	408	m01 CLsat3.2 100/146 66%	0	.	300	408	255,179,0
-alignment	408	554	m02 CLsat3.2 138/146 69%	0	.	408	554	0,150,136
-alignment	554	590	m03 CLsat3.2 36/146 92%	0	.	554	590	255,179,0
+alignment	300	444	m01 CLsat3.2 135/146 70%	0	.	300	444	30,136,229
+alignment	444	590	m02 CLsat3.2 139/146 72%	0	.	444	590	0,150,136
 alignment	663	963	right flank	0	.	663	963	160,160,160

@@ -53,37 +53,41 @@ def write_bed(path, F, col_of_res, title):
             cs, ce = col_of_res[s], col_of_res[e]
             f.write(f'alignment\t{cs}\t{ce + 1}\t{nm}\t0\t.\t{cs}\t{ce + 1}\t{col}\n')
 n_aln = n_tr = 0
+FLIP = set(l.strip() for l in open('traced/flipped.txt', encoding='utf-8')) if os.path.exists('traced/flipped.txt') else set()
 for fn in sorted(glob.glob('aln/*.fa')):
     i = os.path.basename(fn)[:-3]
     b = str(list(SeqIO.parse(fn, 'fasta'))[1].seq)
     col_of_res = [k for k, y in enumerate(b) if y != '-']
-    tr = f'traced/{i}.aln.fa'; rc = False
+    tr = f'traced/{i}.aln.fa'; rc = False          # rc: traced alignment still in genomic orientation, opposite to aln/
     if os.path.exists(tr):
         t = str(list(SeqIO.parse(tr, 'fasta'))[0].seq)
         rc = b.replace('-', '').upper() != t.replace('-', '').upper()
-    F, N = feats(i, fn, rc)
+    minus = rc or i in FLIP                          # copy on the minus strand of its contig
+    F, N = feats(i, fn, minus)
     write_bed(f'aln/{i}.bed', F, col_of_res, f'{i} monomers'); n_aln += 1
     if os.path.exists(tr):
         recs = list(SeqIO.parse(tr, 'fasta')); src = str(recs[0].seq)
         tcol = [k for k, y in enumerate(src) if y != '-']
+        ins = INS.get(i)
+        if ins and minus and not rc: ins = (N - 1 - ins[1], N - 1 - ins[0])   # traced alignment flipped to consensus orientation
         G = []
         for nm, s, e, col in F:                          # map copy-vs-consensus residues to the source row
             if rc:
                 s, e = N - 1 - e, N - 1 - s
                 nm = {'left flank': 'right flank', 'right flank': 'left flank'}.get(nm, nm)   # flanks named in genomic order
-            if i in INS:                                 # corrected copy: flanks from the insertion, features clipped to it
+            if ins:                                      # corrected copy: flanks from the insertion, features clipped to it
                 if nm in ('left flank', 'right flank'): continue
-                s, e = max(s, INS[i][0]), min(e, INS[i][1])
+                s, e = max(s, ins[0]), min(e, ins[1])
                 if e < s: continue
             G.append((nm, s, e, col))
-        if i in INS:
-            G += [('left flank', 0, INS[i][0] - 1, COL['flank']), ('right flank', INS[i][1] + 1, len(tcol) - 1, COL['flank'])]
+        if ins:
+            G += [('left flank', 0, ins[0] - 1, COL['flank']), ('right flank', ins[1] + 1, len(tcol) - 1, COL['flank'])]
         write_bed(f'traced/{i}.bed', G, tcol, f'{i} monomers')
-        if i in INS:                                     # uppercase = insertion from the empty sites
-            s, e = INS[i]; up = set(range(tcol[s], tcol[e] + 1))   # whole span, also columns where only other rows have bases
+        if ins:                                          # uppercase = insertion from the empty sites
+            s, e = ins; up = set(range(tcol[s], tcol[e] + 1))   # whole span, also columns where only other rows have bases
             with open(tr, 'w', encoding='utf-8', newline='\n') as f:
                 for r in recs:
-                    q = ''.join(ch.upper() if k in up else ch.lower() for k, ch in enumerate(str(r.seq)))
+                    q = str(r.seq) if r.id.endswith('_consensus_tiled') else ''.join(ch.upper() if k in up else ch.lower() for k, ch in enumerate(str(r.seq)))
                     f.write(f'>{r.description}\n{q}\n')
         n_tr += 1
 print('aln beds', n_aln, 'traced beds', n_tr, 'insertion-corrected', sorted(INS))

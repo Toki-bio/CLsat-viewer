@@ -1,5 +1,6 @@
 track name="Sunn00096 monomers"
 alignment	0	300	left flank	0	.	0	300	160,160,160
-alignment	300	416	m01 CLsat1.3 115/146 77%	0	.	300	416	255,179,0
-alignment	416	496	m02 CLsat1.3 77/146 35%	0	.	416	496	255,179,0
+alignment	300	305	m01 CLsat1.3 5/146 20%	0	.	300	305	255,179,0
+alignment	305	452	m02 CLsat1.3 143/146 71%	0	.	305	452	0,150,136
+alignment	452	496	m03 CLsat1.3 44/146 27%	0	.	452	496	255,179,0
 alignment	567	867	right flank	0	.	567	867	160,160,160

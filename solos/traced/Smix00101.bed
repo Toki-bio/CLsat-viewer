@@ -1,7 +1,7 @@
 track name="Smix00101 monomers"
 alignment	0	2009	left flank	0	.	0	2009	160,160,160
 alignment	2009	2010	start not aligned to CLsat3.1 (1 bp)	0	.	2009	2010	255,179,0
-alignment	2010	2093	m01 CLsat3.1 82/146 87%	0	.	2010	2093	255,179,0
-alignment	2093	2239	m02 CLsat3.1 135/146 87%	0	.	2093	2239	0,150,136
-alignment	2239	2385	m03 CLsat3.1 134/146 72%	0	.	2239	2385	30,136,229
+alignment	2010	2129	m01 CLsat3.1 118/146 86%	0	.	2010	2129	255,179,0
+alignment	2129	2275	m02 CLsat3.1 135/146 87%	0	.	2129	2275	0,150,136
+alignment	2275	2385	m03 CLsat3.1 98/146 66%	0	.	2275	2385	255,179,0
 alignment	2435	2735	right flank	0	.	2435	2735	160,160,160

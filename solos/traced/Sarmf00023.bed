@@ -1,7 +1,7 @@
 track name="Sarmf00023 monomers"
 alignment	12	312	left flank	0	.	12	312	160,160,160
 alignment	312	358	start not aligned to CLsat3.2 (39 bp)	0	.	312	358	255,179,0
-alignment	358	459	m01 CLsat3.2 83/146 77%	0	.	358	459	255,179,0
-alignment	459	609	m02 CLsat3.2 106/146 73%	0	.	459	609	255,179,0
-alignment	609	743	m03 CLsat3.2 134/146 75%	0	.	609	743	30,136,229
+alignment	358	476	m01 CLsat3.2 100/146 75%	0	.	358	476	255,179,0
+alignment	516	645	m02 CLsat3.2 125/146 78%	0	.	516	645	255,179,0
+alignment	645	743	m03 CLsat3.2 98/146 71%	0	.	645	743	255,179,0
 alignment	818	1118	right flank	0	.	818	1118	160,160,160

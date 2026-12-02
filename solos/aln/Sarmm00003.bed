@@ -1,6 +1,5 @@
 track name="Sarmm00003 monomers"
 alignment	0	300	left flank	0	.	0	300	160,160,160
-alignment	302	367	m01 CLsat4 63/116 87%	0	.	302	367	255,179,0
-alignment	367	485	m02 CLsat4 116/116 88%	0	.	367	485	0,150,136
-alignment	485	504	m03 CLsat4 19/116 47%	0	.	485	504	255,179,0
+alignment	302	403	m01 CLsat4 99/116 89%	0	.	302	403	255,179,0
+alignment	403	504	m02 CLsat4 99/116 79%	0	.	403	504	255,179,0
 alignment	564	864	right flank	0	.	564	864	160,160,160
