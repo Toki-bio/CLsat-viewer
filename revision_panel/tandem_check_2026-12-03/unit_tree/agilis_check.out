@@ -1,0 +1,39 @@
+agilis clade: 28 tips, UFBoot 100
+solos in clade 22 solos outside 61 array units 102
+
+1) each agilis unit vs: consensuses | nearest solo in clade | nearest solo outside | nearest array unit | other agilis (median)
+m01 CLsat1.1=65 CLsat2=nan CLsat3.1=61 CLsat3.2=71 CLsat4=nan | in 83 | out 73 | array 71 | agilis 81
+m02 CLsat1.1=67 CLsat2=63 CLsat3.1=66 CLsat3.2=72 CLsat4=nan | in 87 | out 75 | array 73 | agilis 86
+m03 CLsat1.1=64 CLsat2=61 CLsat3.1=61 CLsat3.2=70 CLsat4=nan | in 85 | out 73 | array 71 | agilis 84
+m04 CLsat1.1=63 CLsat2=nan CLsat3.1=nan CLsat3.2=68 CLsat4=nan | in 80 | out 72 | array 69 | agilis 80
+m05 CLsat1.1=68 CLsat2=62 CLsat3.1=63 CLsat3.2=73 CLsat4=nan | in 79 | out 75 | array 74 | agilis 83
+m06 CLsat1.1=64 CLsat2=65 CLsat3.1=59 CLsat3.2=69 CLsat4=nan | in 86 | out 71 | array 70 | agilis 83
+
+2) median identity to the L. agilis units (best of 6) and to the CLsat3.2 consensus
+solos in clade  n= 22  to agilis median 77.0 (range 71-86)   to CLsat3.2 cons median 78.3 (range 64-82)
+solos outside   n= 61  to agilis median 70.1 (range 61-76)   to CLsat3.2 cons median 89.0 (range 82-98)
+array units     n=102  to agilis median 65.4 (range 60-75)   to CLsat3.2 cons median 86.1 (range 82-98)
+
+3) solos in clade, one by one: to nearest agilis, to CLsat3.2 cons, to CLsat3.1 cons
+MS_Sarmm00039_armm_m02_CLsat3.2_id64 83 64 nan
+MS_Smix00073_mix_m01_CLsat3.2_id70 86 73 62
+MS_Smix00073_mix_m02_CLsat3.2_id72 81 73 nan
+MS_Smix00225_mix_m02_CLsat3.2_id64 83 64 nan
+MS_Smix00253_mix_m02_CLsat3.2_id64 83 64 nan
+VS_Sarmf00009_armf_m02_CLsat3.2_id68 nan nan nan
+VS_Sarmf00018_armf_m03_CLsat3.2_id79 73 81 68
+VS_Sarmf00020_armf_m01_CLsat3.2_id82 78 82 71
+VS_Sarmf00020_armf_m02_CLsat3.2_id77 71 79 68
+VS_Sarmf00023_armf_m02_CLsat3.2_id78 82 78 65
+VS_Sarmf00052_armf_m02_CLsat3.2_id79 77 79 66
+VS_Sarmf00052_armf_m03_CLsat3.2_id74 72 74 62
+VS_Sunv00059_unv_m02_CLsat3.2_id68 nan nan nan
+VS_Sunv00148_unv_m02_CLsat3.2_id78 76 78 65
+VS_Sunv00148_unv_m03_CLsat3.2_id73 71 73 62
+VS_Sunv00209_unv_m02_CLsat3.1_id48 74 nan nan
+VS_Sval00017_val_m02_CLsat3.2_id68 nan nan nan
+VS_Sval00046_val_m03_CLsat3.2_id79 73 81 68
+VS_Sval00048_val_m01_CLsat3.2_id82 78 82 71
+VS_Sval00048_val_m02_CLsat3.2_id77 71 79 68
+VS_Sval00053_val_m02_CLsat3.2_id58 nan nan nan
+VS_Sval00053_val_m03_CLsat3.2_id79 77 79 66
