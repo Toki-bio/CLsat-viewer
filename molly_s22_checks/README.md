@@ -16,3 +16,12 @@ BED (chrom = row name, ungapped row coordinates, 0-based half-open):
 
 In a tandem array, the place of a gap inside the array is not determined by the aligner; read the gap as a length
 difference of the array, not as a statement about which monomers are missing.
+
+## MG18_units.aln.fa (2026-12-05)
+
+Units of 15 MG18 satellite loci (12 with Tandem Repeats Finder period 41 = `L_`, 3 with period 123 = `H_`), cut in the
+consensus frame by `mg18_units.py` (satpipe tests/stage22/molly_mg18_units.py: cyclic gap-aware alignment through the three
+41-bp thirds of the MG18 consensus), full 41-column units only, written by molly_mg18_units_fasta.py, aligned with
+`mafft --localpair --maxiterate 1000 --thread 1`. First three rows = consensus thirds R0, R1, R2. Row name =
+`<L|H>_<satellite locus>_<assembly>_u<unit number>_R<third the unit was aligned to>`. Columns holding 1-2 bases are
+single-unit insertions.
